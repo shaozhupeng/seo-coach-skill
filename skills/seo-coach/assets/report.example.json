@@ -1,0 +1,57 @@
+{
+  "property": "example.org",
+  "country": "GB",
+  "device": "mobile",
+  "previousStart": "2026-01-01",
+  "previousEnd": "2026-01-28",
+  "currentStart": "2026-01-29",
+  "currentEnd": "2026-02-25",
+  "complete": true,
+  "rows": [
+    {
+      "page": "/compress",
+      "query": "compress png under 100kb",
+      "brand": false,
+      "previousImpressions": 20,
+      "impressions": 140,
+      "clicks": 0,
+      "position": 15
+    },
+    {
+      "page": "/guide",
+      "query": "compress png under 100kb",
+      "brand": false,
+      "previousImpressions": null,
+      "impressions": 42,
+      "clicks": 2,
+      "position": 8
+    },
+    {
+      "page": "/compress",
+      "query": "example compressor",
+      "brand": true,
+      "previousImpressions": 0,
+      "impressions": 200,
+      "clicks": 0,
+      "position": 9
+    },
+    {
+      "page": "/resize",
+      "query": "resize png for email",
+      "brand": false,
+      "previousImpressions": 40,
+      "impressions": 90,
+      "clicks": 0,
+      "position": 18
+    },
+    {
+      "page": "/convert",
+      "query": "make png smaller",
+      "brand": false,
+      "previousImpressions": 10,
+      "impressions": 190,
+      "clicks": 0,
+      "position": 42
+    }
+  ]
+}

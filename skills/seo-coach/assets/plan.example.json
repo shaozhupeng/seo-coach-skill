@@ -1,0 +1,45 @@
+{
+  "timeZone": "UTC",
+  "startMonday": "2026-01-05",
+  "sites": [
+    {
+      "id": "compressor",
+      "query": "compress png under 100kb",
+      "page": "https://example.org/compress",
+      "step": 1,
+      "checkpoint": "",
+      "experiments": [
+        {
+          "label": "File size preview",
+          "live": null,
+          "lastReview": null
+        }
+      ]
+    },
+    {
+      "id": "storyboard",
+      "query": "storyboard from script",
+      "step": 2,
+      "checkpoint": "Simulation only. Find a phrase that changes the input."
+    },
+    {
+      "id": "directory",
+      "query": "submit browser game",
+      "step": 3,
+      "checkpoint": ""
+    },
+    {
+      "id": "demo",
+      "query": "product photo to video",
+      "step": 4,
+      "checkpoint": "",
+      "experiments": [
+        {
+          "label": "Final frame example (simulation)",
+          "live": "2026-01-05",
+          "lastReview": null
+        }
+      ]
+    }
+  ]
+}

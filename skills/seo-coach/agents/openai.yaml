@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Coach"
+  short_description: "Practice SEO and AI search with one real observation"
+  default_prompt: "Use $seo-coach to guide me through one five-minute search exercise for my site."

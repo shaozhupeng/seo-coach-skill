@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env*
+seo-coach-*.txt
+*.zip
+notes/
+playwright-report/
+test-results/

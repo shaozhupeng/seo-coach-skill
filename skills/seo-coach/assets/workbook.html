@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>SEO Coach · Field notebook</title>
+<style>
+:root{--ink:#14372f;--muted:#526760;--green:#006149;--line:#cfdbd3;--paper:#f7f7f0;--mint:#e3efe5;--yellow:#f9da78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white}
+main,header>div,footer{width:min(1110px,91%);margin:auto}
+header>div,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:72px;padding:12px 0}
+.brand{font-size:22px;letter-spacing:-.7px;font-weight:720;display:flex;align-items:center;gap:11px}
+header small{color:#d4e6dc;font-size:14px}
+main{padding:30px 0 16px}
+small,p,footer{color:var(--muted)}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(29px,3vw,38px)/1.14 Georgia,serif;letter-spacing:-.8px;margin:10px 0}
+h2{font-size:28px}
+button,textarea,input,select{font:inherit;color:inherit;min-width:0;max-width:100%}
+button,summary,select{cursor:pointer}
+button,input,textarea,select{border:1px solid #adc0b6;border-radius:7px;background:#fff;padding:9px 12px}
+button{background:transparent;font-weight:650;font-size:14px}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+button:hover,button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+:focus-visible{outline:3px solid #bd7f00;outline-offset:3px}
+label{font-size:14px;font-weight:650;display:block;margin:16px 0 6px}
+input,textarea,select{width:100%}
+textarea{resize:vertical;display:block}
+input::placeholder,textarea::placeholder{font-size:15px;color:#61746c}
+#book{width:min(480px,100%);font-weight:600}
+#links{justify-content:flex-start;margin-top:12px}
+#tracks{margin:10px 0}
+#tools{justify-content:flex-start}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin:28px 0;gap:10px}
+nav button{text-align:left;padding:11px 0;border:none;border-radius:0;border-top:3px solid var(--line);color:var(--muted)}
+nav b,.eyebrow{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase}
+nav b{margin-right:10px}
+nav [aria-current]{border-color:var(--green);color:var(--green)}
+.layout{display:grid;grid-template-columns:32% 1fr;align-items:start;gap:4%}
+aside{padding:10px 0}
+section{background:white;border:1px solid var(--line);padding:clamp(18px,3vw,34px);border-radius:15px}
+.eyebrow{color:var(--green)}
+mark{background:var(--yellow);padding:3px 7px;color:var(--ink);border-radius:3px}
+details{border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
+summary,a{font-size:15px;font-weight:650;color:var(--green);text-underline-offset:3px}
+details p{margin:10px 0;font-size:15px}
+#options{justify-content:start;gap:6px}
+#options button{text-align:left}
+#tally{background:var(--mint);margin:12px 0 0;padding:10px;font-size:14px;border-radius:6px}
+#picks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#picks select{padding:8px 4px;font-size:14px}
+#picks label{font-size:12px;color:var(--muted)}
+#actions{margin-top:22px;justify-content:flex-start}
+footer{border-top:1px solid var(--line);margin:16px auto 30px;padding-top:16px;font-size:13px}
+#notice{font-size:14px;margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:20px}nav b{display:block}nav button{font-size:13px;line-height:1.25}nav{gap:6px;margin:18px 0 8px}nav b{margin:0 0 5px}#picks{grid-template-columns:repeat(2,1fr)}header small{font-size:12px}header>div{min-height:60px}.row{gap:8px}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<header><div><span class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="#f9da78" stroke-width="3"/><path stroke="#f9da78" stroke-width="3" stroke-linecap="round" d="M21 21l8 8M8 15l4-4 3 3 4-5" fill="none"/></svg>SEO Coach</span><small id="saved" role="status">Private field notebook</small></div></header>
+<main>
+<div class="row" id="tools">
+<select id="book" aria-label="Notebook"></select>
+<button id="new">+ New notebook</button>
+<button id="export" class="primary">Download notes</button>
+<button id="backup">Back up all</button>
+<button id="restore">Import backup</button>
+<input type="file" hidden id="file" accept=".json,application/json" aria-label="Notebook backup">
+</div>
+<nav id="steps" aria-label="Lessons"></nav>
+<div class="layout">
+<aside>
+<span class="eyebrow">Field notebook</span>
+<h2>One search at a time</h2>
+<p>Use a site alias and a public query. Keep sensitive data out of your notes.</p>
+<label for="site">Site or project</label><input id="site" maxlength="80" placeholder="My project">
+<label for="query">Search query</label><input id="query" maxlength="240" placeholder="compress png under 100kb">
+<label for="url">Page under review</label><input id="url" maxlength="500" placeholder="Optional public URL">
+<div class="row" id="links"><a id="search" hidden target="_blank" rel="noopener noreferrer">Search Google ↗</a><a id="visit" hidden target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
+<details id="examples"><summary>Try a practice project</summary>
+<p>Start a separate notebook with a sample task and a fixed question for step 3. You supply the observations.</p>
+<select id="tracks" aria-label="Sample projects"></select><button id="start">Start practice project</button>
+</details>
+<details id="quiz"><summary>Quick check · unscored</summary><p id="question"></p><div class="row" id="options"></div><p id="reason" aria-live="polite"></p></details>
+<details><summary>How to resume</summary><p>Use one notebook per site and task. Download notes for a text copy of the selected notebook. Back up all saves a private JSON file for moving between browsers. Import adds copies and leaves existing notebooks intact. Only share the lines you choose with $seo-coach.</p></details>
+</aside>
+<section>
+<span class="eyebrow" id="time"></span>
+<h1 id="title"></h1><p id="intro"></p>
+<div id="fields"></div>
+<div id="actions" class="row"><button id="copy" class="primary">Copy this step</button><button id="next">Next lesson →</button></div>
+<p id="notice" role="status"></p><textarea id="manual" hidden aria-label="Notes to copy manually" rows="5" readonly></textarea>
+</section>
+</div>
+</main>
+<footer><span>Drafts stay in this browser. Switching steps never marks work complete.</span><span>SEO Coach · 1.0</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node};
+const lessons=[
+ ['Read results',15,'What do people want to leave with?','Predict first. Then open five organic web results and classify the main thing each offers. Count ads and answer boxes separately.',[
+ ['guess','Before I search, I expect…','A person with ___ wants to get ___'],
+ ['scope','Search conditions','Date, country, language and device','input'],
+ ['counter','One result that challenged my prediction','Public URL and what surprised you'],
+ ['take','What changed my mind?','I would keep or revise my prediction because…']]],
+ ['Follow a phrase',20,'Which word changes the task?','Find a phrase on a result page. Change one constraint and compare the outputs. Keep a repeat of the original query separate.',[
+ ['phrase','Phrase and source','Exact words, page URL and where you saw them'],
+ ['changed','Revised query','Change only the input, action, output or audience','input'],
+ ['evidence','What did the new pages deliver?','One new URL and the difference'],
+ ['take','Which page should handle this task?','Keep the same page, investigate another one, or wait']]],
+ ['Check a citation',20,'Can the source support that claim?','Ask one non-branded question in a fresh session. Check one recommendation. Record a blocked attempt separately from an answer.',[
+ ['probe','Fixed question','Use the same wording for each retest'],
+ ['guess','Prediction','What evidence would convince you?']]],
+ ['Test a promise',25,'Where does the first obstacle appear?','Try the same input on your page and one other. Stop before paying, sharing private data or submitting anything.',[
+ ['input','Shared input and two URLs','Use public or fictional material'],
+ ['observed','First difference','Output, time, steps, login or cost'],
+ ['swap','What fails if you swap the brand name?','A claim, the evidence behind it, or a missing test'],
+ ['take','One decision','Keep, change or pause. Name one URL and one variable.'],
+ ['measure','How will you tell?','Baseline, success measure and a limit you will protect']]],
+ ['Review',15,'What would you do differently?','Start with your original prediction. Separate appearances, visits and successful use. An unknown result can be a good reason to wait.',[
+ ['first','Original prediction','Use your own words from the first step'],
+ ['fact','Strongest evidence','Dated observation, comparable counts and what else changed'],
+ ['take','Rule to use next time','When I see ___, I will check ___ first.'],
+ ['when','When to revisit','Launch date if verified, next check and what would reverse the decision']]]
+];
+const checks=[
+ ['A query has 120 impressions, zero clicks and an average position of 19. What comes first?','Rewrite the title','Too early. Searchers may rarely see the link in a prominent spot.','Check visibility and landing pages','Yes. Filter by query, remove the page filter and compare the URLs shown.'],
+ ['Three domains changed. Four of the first five results were tools both times. What held steady?','The type of result','Yes. Different sites can serve the same task.','Competition is low','A changing list alone cannot establish that.'],
+ ['A cited page shows a blank template. Does it prove a completed example exists?','Yes','A visible link and evidence for a claim are separate.','No','Right. Locate an actual filled example before accepting the claim.'],
+ ['“Make great images” fits any brand. Which check adds value?','Try one input on both sites','Yes. State the observed difference and where testing stopped.','Add “world-class”','That still leaves the promise untested.'],
+ ['The title and upload flow changed together. More people started. What improved?','The title alone','Two changes shipped together. You cannot isolate the title.','Starts for the combined version','Right. Check completions separately before expanding.']
+];
+const kinds=['Guide','Tool','Example','Template','Service','Directory','Other','Unread'];
+const projects=[
+ ['Logo compressor','compress png under 100kb','Which browser tools can reduce a transparent PNG below 100 KB while preserving transparency? Link to the relevant instructions.'],
+ ['Storyboard editor','storyboard from script','Which tools let me change a single storyboard shot without regenerating the other shots? Cite the editing instructions.'],
+ ['Game directory','submit browser game','Where can I list an already hosted browser game without moving it to another host? Link to the submission rules.'],
+ ['Product demo maker','product photo to video','Which tools can animate a product photo and let me choose the final frame? Link to the controls or a worked example.']
+];
+projects.forEach(([name],i)=>$('tracks').add(new Option(name,i)));
+function links(){
+ const q=book.query.trim();
+ $('search').hidden=!q;
+ $('search').href='https://www.google.com/search?q='+encodeURIComponent(q);
+ $('visit').hidden=true;$('visit').removeAttribute('href');
+ try{
+  const url=new URL(book.url);
+  if(url.protocol==='https:'&&!url.username&&!url.password){$('visit').href=url.href;$('visit').hidden=false}
+ }catch{}
+}
+const geo=[
+ ['context','Date and conditions','Platform, model, search mode, region and language'],
+ ['state','Run status',['Answered','No overview','Blocked','Failed']],
+ ['mention','Site mentioned?',['Yes','No','Unknown']],
+ ['recommend','Site recommended?',['Yes','No','Unknown']],
+ ['link','Visible official link?',['Yes','No','Unknown']],
+ ['claim','Claim and source URL','Specific promise and the page you checked'],
+ ['support','Evidence',['Supported','Partial','Unsupported','Contradicted','Unknown']],
+ ['take','What did you verify?','One sentence or step that matters']
+];
+const key='seo-coach.v1';
+const blank=()=>({site:'',query:'',url:'',step:0,notes:[{},{},{},{},{}],runs:[{}],run:0});
+let state={books:[blank()],index:0},book;
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved?.books?.[saved.index]){state=saved;$('saved').textContent='Local draft restored'}
+}catch{$('saved').textContent='Storage unavailable · download your notes'}
+function save(){
+ $('notice').textContent='';$('manual').hidden=true;
+ try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Saved in this browser'}
+ catch{$('saved').textContent='Draft in memory · download before closing'}
+}
+function names(){
+ $('book').replaceChildren();
+ state.books.forEach((b,i)=>{
+  const label=(i+1)+' · '+(b.site||'Untitled')+' / '+(b.query||'New query');
+  $('book').add(new Option(label.length>52?label.slice(0,50)+'…':label,i))
+ });
+ $('book').value=state.index
+}
+function field(parent,data,[id,label,hint,type]){
+ const select=Array.isArray(hint),control=document.createElement(select?'select':type||'textarea');
+ const cap=el('label',label);cap.htmlFor=control.id='note-'+id;
+ if(select){control.add(new Option('Choose…',''));hint.forEach(v=>control.add(new Option(v,v)))}
+ else{control.placeholder=hint;control.maxLength=1600;control.rows=2}
+ control.value=data[id]||'';
+ control[select?'onchange':'oninput']=()=>{data[id]=control.value;save();if(id==='state')render();if(id.startsWith('pick'))tally()};
+ parent.append(cap,control)
+}
+function counts(){
+ const list=Array.from({length:5},(_,i)=>book.notes[0]['pick'+i]).filter(Boolean);
+ return [list.length+' of 5 classified',...kinds.filter(k=>list.includes(k)).map(k=>k+' '+list.filter(x=>x===k).length)].join(' · ')
+}
+function tally(){$('tally').textContent=counts()}
+function runs(box){
+ const label=el('label','Independent attempt');label.htmlFor='attempt';
+ const select=document.createElement('select');select.id='attempt';
+ book.runs.forEach((r,i)=>select.add(new Option('Run '+(i+1)+' · '+(r.state||'Draft'),i)));
+ select.value=book.run;select.onchange=()=>{book.run=Number(select.value);save();render()};
+ box.append(label,select);
+ const r=book.runs[book.run];
+ geo.forEach((f,i)=>{if(i<2||r.state==='Answered')field(box,r,f)});
+ const add=el('button','+ Record another run');add.style.marginTop='15px';
+ add.onclick=()=>{
+  if(!r.state||!r.context?.trim()||!book.notes[2].probe?.trim()){$('notice').textContent='Record the question, conditions and status first.';return}
+  book.run=book.runs.push({})-1;save();render()
+ };
+ box.append(add)
+}
+function render(){
+ const step=book.step,[,minutes,title,intro,fields]=lessons[step],box=$('fields');
+ $('steps').replaceChildren();box.replaceChildren();$('notice').textContent='';$('manual').hidden=true;
+ lessons.forEach(([name],i)=>{
+  const btn=el('button',name);btn.prepend(el('b','0'+(i+1)));
+  if(i===step)btn.setAttribute('aria-current','step');
+  btn.onclick=()=>{book.step=i;save();render()};$('steps').append(btn)
+ });
+ $('time').replaceChildren(el('mark','Step '+(step+1)+' / 5'),'   '+minutes+' min');
+ $('title').textContent=title;$('intro').textContent=intro;$('next').hidden=step===4;
+ fields.forEach(f=>{
+  field(box,book.notes[step],f);
+  if(f[0]==='scope'){
+   const group=el('div','');group.id='picks';
+   for(let i=0;i<5;i++){
+    const cell=el('div','');group.append(cell);
+    field(cell,book.notes[0],['pick'+i,'Result '+(i+1),kinds])
+   }
+   const out=el('div',counts());out.id='tally';out.setAttribute('aria-live','polite');box.append(group,out)
+  }
+ });
+ if(step===2){
+  $('note-probe').readOnly=book.runs.length>1;
+  if(book.runs.length>1)$('note-probe').after(el('small','Question locked for repeat runs. Use a new notebook to change it.'));
+  runs(box)
+ }
+ $('quiz').open=false;$('question').textContent=checks[step][0];$('reason').textContent='';$('options').replaceChildren();
+ for(const n of [1,3]){
+  const btn=el('button',checks[step][n]);
+  btn.onclick=()=>{for(const b of $('options').children)b.setAttribute('aria-pressed',String(b===btn));$('reason').textContent=checks[step][n+1]};
+  $('options').append(btn)
+ }
+}
+function load(){
+ book=state.books[state.index];names();links();
+ for(const id of ['site','query','url']){
+  $(id).value=book[id];$(id).oninput=()=>{book[id]=$(id).value;names();links();save()}
+ }
+ render()
+}
+function notes(all){
+ const lines=['SEO Coach · draft exported '+new Date().toISOString(),'Project: '+book.site,'Query: '+book.query,'Page: '+book.url,'Current step: '+(book.step+1)];
+ let written=false;
+ lessons.forEach(([name,,,,fields],i)=>{
+  if(!all&&i!==book.step)return;
+  const data=book.notes[i],row=[];
+  const collect=(obj,defs)=>defs.forEach(([id,label])=>{if(obj[id]?.trim())row.push(label+' — '+obj[id].trim())});
+  collect(data,fields);
+  if(i===0&&Object.keys(data).some(k=>k.startsWith('pick')&&data[k])){
+   row.push(counts());for(let j=0;j<5;j++)if(data['pick'+j])row.push((j+1)+'. '+data['pick'+j])
+  }
+  if(i===2)book.runs.forEach((r,j)=>{
+   if(!r.state&&!r.context?.trim())return;
+   row.push('Run '+(j+1)+(r.state==='Answered'?'':' · outside answer count'));
+   collect(r,r.state==='Answered'?geo:geo.slice(0,2))
+  });
+  if(row.length){written=true;lines.push('','Step '+(i+1)+' · '+name,...row)}
+ });
+ if(!written){$('notice').textContent='Write one observation before exporting.';return ''}
+ return lines.join('\n')
+}
+$('book').onchange=()=>{state.index=Number($('book').value);load();save()};
+$('new').onclick=()=>{state.index=state.books.push(blank())-1;load();save();$('site').focus()};
+$('start').onclick=()=>{
+ const [name,query,probe]=projects[Number($('tracks').value)],b=blank();
+ b.site='Practice · '+name;b.query=query;b.notes[2].probe=probe;
+ state.index=state.books.push(b)-1;$('examples').open=false;load();save();$('note-guess').focus()
+};
+$('next').onclick=()=>{book.step++;save();render();$('steps').scrollIntoView()};
+function download(text,ext){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:ext==='txt'?'text/plain;charset=utf-8':'application/json'}));
+ a.download='seo-coach-'+Date.now()+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$('export').onclick=()=>{
+ const text=notes(true);if(!text)return;
+ download(text,'txt');
+ $('notice').textContent='Download requested for this notebook.'
+};
+$('backup').onclick=()=>{
+ download(JSON.stringify({format:key,...state}),'json');
+ $('notice').textContent='Backup requested. Keep this file private.'
+};
+function validBook(b){
+ const strings=obj=>obj && typeof obj==='object' && !Array.isArray(obj) &&
+   Object.values(obj).every(v=>typeof v==='string');
+ return b && [b.site,b.query,b.url].every(v=>typeof v==='string') &&
+   Number.isInteger(b.step) && lessons[b.step] && Array.isArray(b.notes) &&
+   b.notes.length===5 && b.notes.every(strings) && Array.isArray(b.runs) &&
+   b.runs.every(strings) && Number.isInteger(b.run) && b.runs[b.run]
+}
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(data.format!==key||!Array.isArray(data.books)||!data.books.every(validBook)||
+     !Number.isInteger(data.index)||!data.books[data.index])throw Error();
+  state.index=state.books.length+data.index;state.books=state.books.concat(data.books);
+  load();save();$('notice').textContent='Added '+data.books.length+' notebook(s). Existing drafts were kept.'
+ } catch{$('notice').textContent='Could not read this backup. Choose an SEO Coach JSON backup.'}
+ $('file').value=''
+};
+$('copy').onclick=async()=>{
+ const text=notes(false);if(!text)return;
+ try{await navigator.clipboard.writeText(text);$('notice').textContent='Step copied. Share only what you choose.'}
+ catch{$('manual').value=text;$('manual').hidden=false;$('manual').select();$('notice').textContent='Copy the selected text manually.'}
+};
+load();
+</script>
+</body>
+</html>
